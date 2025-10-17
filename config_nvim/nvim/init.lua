@@ -1,4 +1,5 @@
 --  To finish install: Had to install TSInstall c help vim lua python rust go markdown
+--  :GoInstallBinaries
 --   :checkhealth
 --   pip install pyright
 --
@@ -26,7 +27,6 @@ return require('packer').startup(function(use)
   use 'wbthomason/packer.nvim'
   use 'ray-x/go.nvim'
   use 'ray-x/guihua.lua' -- floating window support
-  use 'neovim/nvim-lspconfig'
   -- use 'neoclide/coc.nvim'
   use 'nvim-treesitter/nvim-treesitter'
 
@@ -34,17 +34,7 @@ return require('packer').startup(function(use)
     'nvim-telescope/telescope.nvim',
      requires = { {'nvim-lua/plenary.nvim'} }
 }
---  use 'fatih/vim-go'
---  use {
---    'nvim-treesitter/nvim-treesitter',
---    run = function()
---      local ts_update = require('nvim-treesitter.install').update({ with_sync = true })
---      ts_update()
---    end,
---  }
 
-  -- Automatically set up your configuration after cloning packer.nvim
-  -- Put this at the end after all plugins
   if packer_bootstrap then
     require('packer').sync()
   end
@@ -73,8 +63,11 @@ return require('packer').startup(function(use)
   vim.keymap.set("n", "<leader>ep", ":lua vim.diagnostic.goto_prev()<CR>")
 
 
-  require'lspconfig'.gopls.setup{}
-  require'lspconfig'.pyright.setup{}
+  vim.lsp.config("gopls")
+  vim.lsp.enable("gopls")
+
+  vim.lsp.config("pyright")
+  vim.lsp.enable("pyright")
 
   require('telescope').setup{
     
