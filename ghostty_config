@@ -1,0 +1,16 @@
+# Fonts .e.g Menlo
+font-family = Iosevka Fixed SS08
+theme = dark:Tomorrow Night Eighties, light: tomorrow
+
+
+keybind = super+\>c=new_tab
+keybind = super+\>n=next_tab
+keybind = super+\>p=previous_tab
+
+keybind = super+\>shift+5=new_split:right
+keybind = super+\>shift+'=new_split:down
+
+keybind = super+shift+h=goto_split:left
+keybind = super+shift+j=goto_split:down
+keybind = super+shift+k=goto_split:up
+keybind = super+shift+l=goto_split:right
